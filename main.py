@@ -79,6 +79,10 @@ def main() -> None:
     # trailing newline, no BOM, no padding, so the gate sees exactly
     # 152 characters and the judge reads exactly that.
     assert target.stat().st_size == len(ENTRY_CLAUSE.encode("utf-8"))
+    # Byte-level read-back: the exact bytes on disk must be the clause's
+    # UTF-8 encoding — catches any encoding or newline translation that
+    # a text-level comparison could miss.
+    assert target.read_bytes() == ENTRY_CLAUSE.encode("utf-8")
 
 
 if __name__ == "__main__":
